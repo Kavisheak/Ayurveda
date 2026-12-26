@@ -1,0 +1,589 @@
+.mobile-home-view {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .mobile-home-view {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 108svh;
+    width: 100%;
+    overflow-x: hidden;
+    background: #FFFFFF;
+    color: #24382D;
+  }
+
+  .m-bg-curves {
+    display: none;
+  }
+
+  /* 3. Mobile Header */
+  .m-header {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px clamp(14px, 4vw, 28px) 6px;
+    width: 100%;
+  }
+
+  .m-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .m-brand-logo {
+    width: clamp(32px, 9vw, 40px);
+    height: clamp(32px, 9vw, 40px);
+    flex-shrink: 0;
+  }
+
+  .m-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .m-brand-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(17px, 4.6vw, 22px);
+    font-weight: 700;
+    color: #063D25;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .m-brand-sub {
+    font-size: clamp(6.8px, 1.9vw, 8.5px);
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    color: #24382D;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .m-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(6px, 1.8vw, 10px);
+    flex-shrink: 0;
+  }
+
+  .m-icon-btn {
+    width: clamp(32px, 8.8vw, 38px);
+    height: clamp(32px, 8.8vw, 38px);
+    border-radius: 50%;
+    border: 1px solid rgba(220, 231, 214, 0.6);
+    background-color: #FFFFFF;
+    color: #063D25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(6, 61, 37, 0.08);
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  }
+
+  .m-icon-btn:hover,
+  .m-icon-btn:focus-visible {
+    background-color: #F7FAF3;
+    border-color: #328B27;
+    outline: none;
+  }
+
+  .m-icon-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Main Container */
+  .m-main {
+    position: relative;
+    z-index: 10;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px clamp(14px, 4vw, 32px) 0;
+  }
+
+  /* 4. Hero Introduction */
+  .m-hero-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .m-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background-color: rgba(222, 236, 207, 0.85);
+    border-radius: 999px;
+    padding: 0 16px 0 10px;
+    height: clamp(26px, 6.6vw, 32px);
+    margin: 4px 0 clamp(6px, 2vw, 12px);
+  }
+
+  .m-eyebrow-icon {
+    width: 20px;
+    height: 20px;
+    color: #328B27;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .m-eyebrow-text {
+    font-size: clamp(8.8px, 2.35vw, 11px);
+    font-weight: 500;
+    letter-spacing: 0.19em;
+    color: #1E5A2E;
+    white-space: nowrap;
+  }
+
+  .m-eyebrow-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .m-hero-title {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(40px, 13.9vw, 74px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    color: #063D25;
+  }
+
+  .m-hero-title-line {
+    display: block;
+  }
+
+  .m-hero-title-second {
+    font-style: italic;
+    margin-top: 0.04em;
+    white-space: nowrap;
+  }
+
+  .m-hero-title-accent {
+    font-style: italic;
+    color: #4FA332;
+  }
+
+  .m-hero-underline {
+    display: block;
+    align-self: flex-start;
+    width: 38%;
+    height: 10px;
+    margin: 2px 0 clamp(8px, 2.4vw, 14px) 13%;
+  }
+
+  .m-hero-desc {
+    margin: 0 auto clamp(12px, 4vw, 20px);
+    max-width: 22em;
+    font-size: clamp(12.5px, 3.35vw, 15.5px);
+    line-height: 1.38;
+    color: #24382D;
+    font-weight: 400;
+  }
+
+  /* 5. Call-to-Action Buttons */
+  .m-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2.6vw, 12px);
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  .m-btn-primary,
+  .m-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: clamp(36px, 9.4vw, 44px);
+    padding: 0 clamp(14px, 4.4vw, 24px);
+    border-radius: 999px;
+    font-size: clamp(11.5px, 3.05vw, 14px);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .m-btn-primary {
+    background-color: #063D25;
+    color: #FFFFFF;
+    border: 2px solid #063D25;
+    box-shadow: 0 8px 18px rgba(6, 61, 37, 0.18);
+  }
+
+  .m-btn-primary:hover,
+  .m-btn-primary:focus-visible {
+    background-color: #0a5233;
+    outline: none;
+  }
+
+  .m-btn-outline {
+    background-color: rgba(255, 255, 255, 0.55);
+    color: #063D25;
+    border: 1.5px solid #063D25;
+  }
+
+  .m-btn-outline:hover,
+  .m-btn-outline:focus-visible {
+    background-color: #F7FAF3;
+    outline: none;
+  }
+
+  .m-btn-primary:active,
+  .m-btn-outline:active {
+    transform: scale(0.97);
+  }
+
+  @media (max-width: 345px) {
+    .m-hero-actions {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .m-btn-primary,
+    .m-btn-outline {
+      width: 100%;
+    }
+  }
+
+  /* 6. Main Ayurvedic Product Showcase */
+  .m-showcase {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 110px;
+    width: calc(100% + 2 * clamp(14px, 4vw, 32px));
+    margin: -4px auto 0;
+    overflow: hidden;
+  }
+
+  .m-showcase-glow {
+    position: absolute;
+    inset: 4% 10% 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .m-showcase-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 62%;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 88%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 88%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* 7. Carousel Controls */
+  .m-carousel-wrap {
+    position: relative;
+    z-index: 15;
+    margin: -18px auto clamp(8px, 2.4vw, 14px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .m-carousel-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-left: 32px;
+  }
+
+  .m-carousel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 6px 18px rgba(6, 61, 37, 0.1);
+  }
+
+  .m-carousel-btn {
+    width: clamp(30px, 8vw, 36px);
+    height: clamp(30px, 8vw, 36px);
+    border-radius: 50%;
+    border: 1px solid #DCE7D6;
+    background-color: #FFFFFF;
+    color: #063D25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(6, 61, 37, 0.1);
+    transition: background-color 0.16s ease, transform 0.15s ease;
+  }
+
+  .m-carousel-btn:hover {
+    background-color: #F7FAF3;
+    transform: translateY(-1px);
+  }
+
+  .m-carousel-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #063D25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m-carousel-sep {
+    width: 14px;
+    height: 1.5px;
+    background-color: #24382D;
+    opacity: 0.55;
+  }
+
+  .m-carousel-grid-btn {
+    border: none;
+    background: transparent;
+    color: #063D25;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m-slide-selector {
+    margin-top: 8px;
+    width: 240px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7D6;
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 12px 28px rgba(6, 61, 37, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .m-slide-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: #24382D;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .m-slide-option.is-active {
+    background-color: #E8F1DD;
+    color: #063D25;
+    font-weight: 600;
+  }
+
+  .m-slide-option-num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: #328B27;
+  }
+
+  /* 8. Benefits Section */
+  .m-benefits-card {
+    width: 100%;
+    max-width: 540px;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(220, 231, 214, 0.7);
+    border-radius: 20px;
+    box-shadow: 0 10px 26px rgba(6, 61, 37, 0.07);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: clamp(9px, 2.6vw, 14px) 6px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  .m-benefit-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+    padding: 2px 6px;
+    position: relative;
+  }
+
+  .m-benefit-icon svg {
+    width: clamp(22px, 6vw, 28px);
+    height: clamp(22px, 6vw, 28px);
+  }
+
+  .m-benefit-col + .m-benefit-col::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 44px;
+    background-color: #C9D9C1;
+  }
+
+  .m-benefit-icon {
+    color: #1F6A34;
+    display: inline-flex;
+  }
+
+  .m-benefit-label {
+    font-size: clamp(10.5px, 2.8vw, 12.5px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: #24382D;
+  }
+
+  /* 9. Bottom Scroll Indicator (Clean, no green curved wave) */
+  .m-scroll-section {
+    position: relative;
+    z-index: 12;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0 18px;
+    flex-shrink: 0;
+  }
+
+  .m-scroll-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 6;
+  }
+
+  .m-scroll-line {
+    width: 34px;
+    height: 1px;
+    background-color: #24382D;
+    opacity: 0.55;
+  }
+
+  .m-scroll-text {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #063D25;
+  }
+
+  .m-scroll-btn {
+    position: relative;
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid #063D25;
+    background-color: #FFFFFF;
+    color: #063D25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(6, 61, 37, 0.12);
+  }
+
+  /* Lightweight Modal Sheet for Header / Action Buttons */
+  .m-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 61, 37, 0.35);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .m-modal-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7D6;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 18px 40px rgba(6, 61, 37, 0.2);
+  }
+
+  .m-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .m-modal-head h3 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    color: #063D25;
+  }
+
+  .m-modal-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #DCE7D6;
+    background: #F7FAF3;
+    color: #063D25;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m-modal-sheet p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #24382D;
+  }
+
+  .m-modal-cta {
+    width: 100%;
+  }
+}
