@@ -26,51 +26,54 @@
   pointer-events: none;
 }
 
+.home-page.presentation-deck {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.presentation-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 1.8s cubic-bezier(0.25, 0.85, 0.35, 1);
+  will-change: transform;
+}
+
+.home-page-hero-shell.presentation-slide.is-current,
+.mobile-home-view.presentation-slide.is-current {
+  transform: translateY(0);
+  z-index: 10;
+}
+
+.home-page-hero-shell.presentation-slide.is-past,
+.mobile-home-view.presentation-slide.is-past {
+  transform: translateY(0);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.spotlight-slide-wrapper.presentation-slide.is-upcoming {
+  transform: translateY(100%);
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  background: #f4f8f2;
+}
+
+.spotlight-slide-wrapper.presentation-slide.is-current {
+  transform: translateY(0);
+  z-index: 20;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f4f8f2;
+  box-shadow: 0 -20px 50px rgba(9, 48, 26, 0.14);
+}
+
 @media (min-width: 1024px) {
-  .home-page.presentation-deck {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .presentation-slide {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    transition: transform 1.8s cubic-bezier(0.25, 0.85, 0.35, 1);
-    will-change: transform;
-  }
-
-  .home-page-hero-shell.presentation-slide.is-current {
-    transform: translateY(0);
-    z-index: 10;
-  }
-
-  .home-page-hero-shell.presentation-slide.is-past {
-    transform: translateY(0);
-    z-index: 5;
-    pointer-events: none;
-  }
-
-  .spotlight-slide-wrapper.presentation-slide.is-upcoming {
-    transform: translateY(100%);
-    z-index: 20;
-    pointer-events: none;
-    overflow: hidden;
-    background: #f4f8f2;
-  }
-
-  .spotlight-slide-wrapper.presentation-slide.is-current {
-    transform: translateY(0);
-    z-index: 20;
-    overflow-y: auto;
-    overflow-x: hidden;
-    background: #f4f8f2;
-    box-shadow: 0 -20px 50px rgba(9, 48, 26, 0.14);
-  }
-
   .home-page-hero-shell {
     height: 100vh;
     min-height: 680px;
@@ -851,14 +854,213 @@
   }
 }
 
-@media (max-width: 640px) {
+/* Mobile-only decorative layers (hidden on desktop) */
+.spotlight-m-bg,
+.spotlight-m-wave {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .spotlight-section {
+    position: relative;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100svh;
+    min-height: 620px;
+    padding: clamp(30px, 6.5svh, 56px) 16px 0;
+    gap: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 78% 46% at 50% 46%, #ffffff 0%, rgba(255, 255, 255, 0) 74%),
+      linear-gradient(180deg, #F0F7EA 0%, #F2F8EE 48%, #E7F1DE 100%);
+  }
+
+  .spotlight-m-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .spotlight-m-wave {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(58px, 10svh, 84px);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .spotlight-leaves-tr,
+  .spotlight-leaves-br {
+    display: none;
+  }
+
+  .spotlight-content {
+    display: contents;
+  }
+
+  .spotlight-eyebrow,
+  .spotlight-title,
+  .spotlight-title-rule,
+  .spotlight-meta,
+  .spotlight-actions,
+  .spotlight-carousel {
+    position: relative;
+    z-index: 6;
+  }
+
+  .spotlight-eyebrow {
+    order: 1;
+    gap: clamp(14px, 4.4vw, 22px);
+    margin-bottom: clamp(4px, 1.4vw, 8px);
+  }
+
+  .spotlight-eyebrow-line {
+    width: clamp(36px, 11.4vw, 56px);
+    background-color: #5E8467;
+  }
+
+  .spotlight-eyebrow-text {
+    font-size: clamp(10px, 2.75vw, 12.5px);
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: #1E5A2E;
+  }
+
+  .spotlight-title {
+    order: 2;
+    font-size: clamp(34px, 11.2vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-align: center;
+    white-space: nowrap;
+    color: #0B4A26;
+  }
+
+  .spotlight-title-accent {
+    color: #46A11F;
+  }
+
+  .spotlight-title-rule {
+    order: 3;
+    width: 54%;
+    height: 2px;
+    margin: clamp(4px, 1.4vw, 8px) auto clamp(10px, 3vw, 16px);
+    background: linear-gradient(90deg, rgba(104, 165, 68, 0) 0%, rgba(104, 165, 68, 0.7) 50%, rgba(104, 165, 68, 0) 100%);
+  }
+
+  .spotlight-meta {
+    order: 4;
+    font-size: clamp(14px, 3.85vw, 18px);
+    gap: clamp(14px, 4.4vw, 22px);
+    margin-bottom: clamp(12px, 3.4vw, 18px);
+    color: #1E3A27;
+  }
+
+  .spotlight-meta-divider {
+    color: #1E3A27;
+  }
+
+  .spotlight-actions {
+    order: 5;
+    gap: clamp(8px, 2.6vw, 12px);
+    margin-bottom: 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .spotlight-actions .btn-primary-pill,
+  .spotlight-actions .btn-outline-pill {
+    justify-content: center;
+    height: clamp(36px, 9vw, 44px);
+    padding: 0 clamp(18px, 5.4vw, 28px);
+    font-size: clamp(12px, 3.1vw, 14px);
+  }
+
+  .spotlight-actions .btn-primary-pill {
+    gap: 14px;
+    box-shadow: 0 8px 18px rgba(13, 58, 33, 0.2);
+  }
+
+  .spotlight-actions .btn-outline-pill {
+    padding: 0 clamp(26px, 7.6vw, 38px);
+    border: 1.5px solid #0B4A26;
+    color: #0B4A26;
+    background-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .spotlight-visual {
+    order: 6;
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    flex: 1 1 0;
+    min-height: 170px;
+    width: calc(100% + 32px);
+    max-width: none;
+    height: auto;
+    margin: 4px -16px 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .spotlight-bottle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 58%;
+    -webkit-mask-image: radial-gradient(ellipse 64% 58% at 50% 52%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(ellipse 64% 58% at 50% 52%, #000 58%, transparent 100%);
+  }
+
+  .spotlight-carousel {
+    order: 7;
+    gap: clamp(8px, 2.6vw, 14px);
+    margin: 2px 0 calc(clamp(58px, 10svh, 84px) + 4px);
+    flex-shrink: 0;
+  }
+
+  .spotlight-circle-btn {
+    width: clamp(32px, 8.4vw, 40px);
+    height: clamp(32px, 8.4vw, 40px);
+    border: 1px solid #DCE7D6;
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(11, 53, 29, 0.08);
+  }
+
   .spotlight-thumbs {
-    gap: 8px;
+    gap: clamp(7px, 2.2vw, 12px);
   }
 
   .spotlight-thumb-card {
-    width: 54px;
-    height: 54px;
+    width: clamp(40px, 10.6vw, 52px);
+    height: clamp(42px, 11vw, 54px);
+    padding: 3px;
+    border-radius: 11px;
+    border: 1px solid #E4ECE1;
+    box-shadow: 0 4px 12px rgba(11, 53, 29, 0.06);
+  }
+
+  .spotlight-thumb-card.is-active {
+    border: 1.5px solid #2E7D22;
+  }
+
+  .spotlight-thumb-card {
+    overflow: hidden;
+  }
+
+  .spotlight-thumb-img {
+    transform: scale(1.18);
   }
 }
 
@@ -1261,5 +1463,253 @@
   .ayurveda-turmeric-img {
     width: 100%;
     max-width: 560px;
+  }
+}
+/* ---------- What is Ayurveda: mobile layout ---------- */
+.ayurveda-turmeric-picture {
+  display: contents;
+}
+
+.ayurveda-m-bg,
+.ayurveda-m-leaf {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .what-is-ayurveda-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100svh;
+    padding: clamp(28px, 5.5svh, 48px) 0 0;
+    overflow: hidden;
+    background:
+      linear-gradient(118deg, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0) 61%),
+      linear-gradient(118deg, rgba(255, 255, 255, 0) 63%, rgba(255, 255, 255, 0.4) 67%, rgba(255, 255, 255, 0) 72%),
+      radial-gradient(ellipse 80% 40% at 30% 30%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 75%),
+      linear-gradient(180deg, #EDF5E6 0%, #F2F8ED 45%, #E3EED8 100%);
+  }
+
+  .ayurveda-m-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ayurveda-m-leaf {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    filter: drop-shadow(0 4px 6px rgba(30, 90, 40, 0.18));
+  }
+
+  .ayurveda-m-leaf-1 {
+    top: clamp(118px, 18svh, 150px);
+    right: 4%;
+    width: clamp(40px, 11vw, 54px);
+    transform: rotate(-8deg);
+  }
+
+  .ayurveda-m-leaf-2 {
+    bottom: clamp(200px, 30svh, 250px);
+    right: 3%;
+    width: clamp(36px, 10vw, 48px);
+    transform: rotate(-14deg);
+  }
+
+  .ayurveda-m-leaf-3 {
+    bottom: clamp(160px, 24svh, 200px);
+    left: 0;
+    width: clamp(36px, 10vw, 48px);
+    transform: rotate(-4deg) scaleX(-1);
+  }
+
+  .ayurveda-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    align-items: stretch;
+    height: auto;
+    gap: 0;
+  }
+
+  .ayurveda-left {
+    position: relative;
+    z-index: 3;
+    align-items: flex-start;
+    max-width: none;
+    padding: 0 clamp(22px, 7.5vw, 40px);
+  }
+
+  .ayurveda-eyebrow {
+    gap: 10px;
+    height: clamp(30px, 8.4vw, 38px);
+    padding: 0 18px 0 12px;
+    border-radius: 999px;
+    background-color: rgba(222, 236, 207, 0.85);
+    margin-bottom: clamp(10px, 3vw, 16px);
+  }
+
+  .ayurveda-eyebrow-line {
+    display: none;
+  }
+
+  .ayurveda-eyebrow-icon {
+    color: #328B27;
+  }
+
+  .ayurveda-eyebrow-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ayurveda-eyebrow-text {
+    font-size: clamp(10px, 2.75vw, 12.5px);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: #1E5A2E;
+  }
+
+  .ayurveda-title {
+    font-size: clamp(50px, 15.8vw, 84px);
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    color: #0B4A26;
+  }
+
+  .ayurveda-title-accent {
+    margin-top: 0.02em;
+    color: #3F9A25;
+  }
+
+  .ayurveda-title-underline {
+    width: 66%;
+    height: 11px;
+    margin: 2px 0 clamp(10px, 3vw, 16px) 11%;
+  }
+
+  .ayurveda-pills,
+  .ayurveda-footer-note,
+  .turmeric-callout-lines,
+  .turmeric-hover-tag {
+    display: none;
+  }
+
+  .ayurveda-description {
+    max-width: none;
+    margin: 0 0 clamp(12px, 3.4vw, 18px);
+    font-size: clamp(14px, 3.95vw, 17.5px);
+    line-height: 1.36;
+    color: #1E3A27;
+  }
+
+  .ayurveda-read-more {
+    gap: 14px;
+    margin-bottom: clamp(12px, 3.4vw, 18px);
+    font-size: clamp(13.5px, 3.5vw, 16px);
+    color: #0B4A26;
+  }
+
+  .ayurveda-read-more-text {
+    border-bottom: 2px solid #0B4A26;
+  }
+
+  .ayurveda-read-more-circle {
+    width: clamp(30px, 8vw, 36px);
+    height: clamp(30px, 8vw, 36px);
+    border: 1.5px solid #BCD6B4;
+    background-color: rgba(255, 255, 255, 0.6);
+    color: #0B4A26;
+  }
+
+  .ayurveda-info-cards {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: clamp(8px, 2.2vw, 10px);
+    margin-bottom: 0;
+  }
+
+  .ayurveda-info-card {
+    flex: none;
+    width: 100%;
+    gap: clamp(14px, 4vw, 20px);
+    padding: clamp(9px, 2.6vw, 13px) 14px clamp(9px, 2.6vw, 13px) clamp(16px, 4.6vw, 22px);
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(220, 231, 214, 0.8);
+    box-shadow: 0 8px 20px rgba(11, 53, 29, 0.06);
+  }
+
+  .ayurveda-info-icon {
+    width: 36px;
+    color: #0B4A26;
+  }
+
+  .ayurveda-info-icon svg {
+    width: 28px;
+    height: 28px;
+    transform: scale(1.25);
+  }
+
+  .ayurveda-info-text strong {
+    font-size: clamp(13.5px, 3.6vw, 16px);
+    color: #0B4A26;
+  }
+
+  .ayurveda-info-text span {
+    font-size: clamp(11px, 2.9vw, 12.5px);
+    color: #3F5A47;
+  }
+
+  .ayurveda-info-chevron {
+    width: clamp(24px, 6.4vw, 28px);
+    height: clamp(24px, 6.4vw, 28px);
+    border: 1px solid #D5E2D1;
+    background-color: #FFFFFF;
+    color: #0B4A26;
+  }
+
+  .ayurveda-right {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    z-index: 1;
+    min-height: 200px;
+    height: auto;
+    margin: clamp(-22px, -2.6svh, -12px) 0 0;
+  }
+
+  .turmeric-interactive-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    width: 100%;
+    max-height: none;
+    cursor: default;
+  }
+
+  .ayurveda-turmeric-img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: 50% 100%;
+    transform: scale(1.02);
+    transform-origin: 45% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 100%),
+      linear-gradient(to right, transparent 0%, #000 6%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 100%),
+      linear-gradient(to right, transparent 0%, #000 6%, #000 86%, transparent 100%);
+    mask-composite: intersect;
   }
 }

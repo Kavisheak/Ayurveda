@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import turmericVisual from '../../../assets/turmeric-tradition.jpg';
+import turmericVisualMobile from '../../../assets/turmeric-tradition-mobile.jpg';
 import turmericTagIcon from '../../../assets/turmeric-tag-icon.jpg';
 import {
   ArrowRightIcon,
@@ -43,6 +44,27 @@ const TRADITION_PILLS = [
   },
 ];
 
+function FloatingLeaf({ className }) {
+  return (
+    <svg
+      className={`ayurveda-m-leaf ${className}`}
+      viewBox="0 0 64 30"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={`${className}-g`} x1="0" y1="0" x2="64" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#7CC24F" />
+          <stop offset="1" stopColor="#2F8A2C" />
+        </linearGradient>
+      </defs>
+      <path d="M2 24C14 6 38 0 62 3C52 19 30 30 2 24Z" fill={`url(#${className}-g)`} />
+      <path d="M4 23C22 16 40 9 60 4" stroke="#E6F5D8" strokeOpacity="0.7" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function WhatIsAyurveda() {
   const [activeTab, setActiveTab] = useState(0);
   const currentTab = TRADITION_PILLS[activeTab];
@@ -53,6 +75,36 @@ export default function WhatIsAyurveda() {
       className="what-is-ayurveda-section"
       aria-label="What is Ayurveda"
     >
+      {/* Mobile-only backdrop: blurred side foliage + floating leaves */}
+      <svg
+        className="ayurveda-m-bg"
+        viewBox="0 0 412 732"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="ay-m-blur-leaf" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+        </defs>
+        <path d="M250 0L412 0V60L300 0Z" fill="#FFFFFF" fillOpacity="0.5" />
+        <path d="M330 0H412V170C390 110 360 50 330 0Z" fill="#FFFFFF" fillOpacity="0.35" />
+        <g filter="url(#ay-m-blur-leaf)" fill="#4E9A3C" fillOpacity="0.45">
+          <ellipse cx="398" cy="360" rx="26" ry="11" transform="rotate(24 398 360)" />
+          <ellipse cx="384" cy="398" rx="24" ry="10" transform="rotate(-18 384 398)" />
+          <ellipse cx="404" cy="440" rx="24" ry="10" transform="rotate(16 404 440)" />
+          <ellipse cx="392" cy="580" rx="24" ry="10" transform="rotate(-20 392 580)" />
+          <ellipse cx="404" cy="620" rx="22" ry="9" transform="rotate(22 404 620)" />
+          <ellipse cx="10" cy="620" rx="24" ry="10" transform="rotate(-24 10 620)" />
+          <ellipse cx="20" cy="662" rx="22" ry="9" transform="rotate(18 20 662)" />
+        </g>
+      </svg>
+      <FloatingLeaf className="ayurveda-m-leaf-1" />
+      <FloatingLeaf className="ayurveda-m-leaf-2" />
+      <FloatingLeaf className="ayurveda-m-leaf-3" />
+
       <div className="ayurveda-container">
         <div className="ayurveda-left">
           <div className="ayurveda-eyebrow">
@@ -151,11 +203,14 @@ export default function WhatIsAyurveda() {
 
         <div className="ayurveda-right">
           <div className="turmeric-interactive-stage">
-            <img
-              src={turmericVisual}
-              alt="Turmeric root and golden herbal powder on a white marble pedestal"
-              className="ayurveda-turmeric-img"
-            />
+            <picture className="ayurveda-turmeric-picture">
+              <source media="(max-width: 1023px)" srcSet={turmericVisualMobile} />
+              <img
+                src={turmericVisual}
+                alt="Turmeric root and golden herbal powder on a white marble pedestal"
+                className="ayurveda-turmeric-img"
+              />
+            </picture>
 
             {/* Hover-only callout tags */}
             <svg

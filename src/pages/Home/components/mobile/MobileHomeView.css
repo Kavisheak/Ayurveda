@@ -4,12 +4,13 @@
 
 @media (max-width: 1023px) {
   .mobile-home-view {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    height: auto;
-    min-height: 108svh;
+    height: 100svh;
     width: 100%;
+    overflow-y: auto;
     overflow-x: hidden;
     background: #FFFFFF;
     color: #24382D;
@@ -585,5 +586,204 @@
 
   .m-modal-cta {
     width: 100%;
+  }
+
+  /* Mobile Hamburger Drawer */
+  .m-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(6, 61, 37, 0.35);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .m-drawer-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .m-drawer {
+    position: relative;
+    width: min(330px, 84vw);
+    height: 100%;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 82%, #EAF3E0 100%);
+    border-top-left-radius: 26px;
+    border-bottom-left-radius: 26px;
+    padding: 20px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: -14px 0 40px rgba(6, 61, 37, 0.2);
+    transform: translateX(100%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .m-drawer-backdrop.is-open .m-drawer {
+    transform: translateX(0);
+  }
+
+  .m-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+
+  .m-drawer-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #063D25;
+    font-size: 26px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 18px;
+  }
+
+  .m-drawer-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #24382D;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .m-drawer-link-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .m-drawer-link-icon {
+    color: #063D25;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .m-drawer-link-chevron {
+    color: #24382D;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .m-drawer-link:hover {
+    background-color: #F7FAF3;
+  }
+
+  .m-drawer-link.is-active {
+    background-color: #EAF3E0;
+    color: #063D25;
+    font-weight: 600;
+    overflow: hidden;
+  }
+
+  .m-drawer-link.is-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    border-radius: 999px;
+    background-color: #328B27;
+  }
+
+  .m-drawer-cta {
+    width: 100%;
+    height: 46px;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .m-drawer-footer-icons {
+    padding: 12px 0;
+    border-top: 1px solid #E8F1DD;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .m-drawer-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    padding: 4px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #24382D;
+  }
+
+  .m-drawer-follow {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .m-drawer-follow-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 12px;
+    font-weight: 500;
+    color: #24382D;
+  }
+
+  .m-drawer-follow-line {
+    flex: 1;
+    height: 1px;
+    background-color: #DCE7D6;
+  }
+
+  .m-drawer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .m-drawer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #DCE7D6;
+    background-color: #FFFFFF;
+    color: #063D25;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }

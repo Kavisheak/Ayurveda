@@ -59,7 +59,11 @@ const PANEL_CONTENT = {
   },
 };
 
-export default function MobileHomeView() {
+export default function MobileHomeView({
+  onExploreSlide,
+  containerRef,
+  slideClassName = '',
+}) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activePanel, setActivePanel] = useState(null);
 
@@ -74,6 +78,10 @@ export default function MobileHomeView() {
   };
 
   const scrollToSection = (id) => {
+    if (id === 'explore' && onExploreSlide) {
+      onExploreSlide();
+      return;
+    }
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -83,7 +91,7 @@ export default function MobileHomeView() {
   const panelData = activePanel ? PANEL_CONTENT[activePanel] : null;
 
   return (
-    <div className="mobile-home-view">
+    <div ref={containerRef} className={`mobile-home-view ${slideClassName}`.trim()}>
       {/* Soft mint background: sweeping light ribbons + blurred side foliage */}
       <svg
         className="m-bg-curves"

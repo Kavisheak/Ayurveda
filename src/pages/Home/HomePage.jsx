@@ -14,6 +14,7 @@ export default function HomePage({ heroImageSrc }) {
   const isAnimatingRef = useRef(false);
   const touchStartYRef = useRef(null);
   const contentScrollRef = useRef(null);
+  const mobileHeroScrollRef = useRef(null);
 
   const goToSlide = useCallback((targetSlide) => {
     if (isAnimatingRef.current) return;
@@ -30,22 +31,24 @@ export default function HomePage({ heroImageSrc }) {
   }, []);
 
   useEffect(() => {
-    const isDesktop = () => window.innerWidth >= 1024;
+    const isAtSlide0Bottom = () => {
+      if (window.innerWidth >= 1024) return true;
+      const el = mobileHeroScrollRef.current;
+      if (!el) return true;
+      return el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
+    };
 
     const handleWheel = (e) => {
-      if (!isDesktop()) return;
       if (Math.abs(e.deltaY) < 2) return;
 
       if (activeSlideRef.current === 0) {
-        if (e.deltaY > 0) {
+        if (e.deltaY > 0 && isAtSlide0Bottom()) {
           e.preventDefault();
           goToSlide(1);
         }
         return;
       }
 
-      // On slide 1, allow normal vertical scrolling down to "What is Ayurveda?"
-      // Only swipe back to hero when scrolling up at the very top of slide 1
       const container = contentScrollRef.current;
       if (e.deltaY < 0 && container && container.scrollTop <= 2) {
         e.preventDefault();
@@ -54,7 +57,6 @@ export default function HomePage({ heroImageSrc }) {
     };
 
     const handleKeyDown = (e) => {
-      if (!isDesktop()) return;
       if (activeSlideRef.current === 0 && (e.key === 'ArrowDown' || e.key === 'PageDown')) {
         e.preventDefault();
         goToSlide(1);
@@ -70,17 +72,16 @@ export default function HomePage({ heroImageSrc }) {
     };
 
     const handleTouchStart = (e) => {
-      if (!isDesktop()) return;
       touchStartYRef.current = e.touches[0].clientY;
     };
 
     const handleTouchEnd = (e) => {
-      if (!isDesktop() || touchStartYRef.current === null) return;
+      if (touchStartYRef.current === null) return;
       const diff = touchStartYRef.current - e.changedTouches[0].clientY;
       touchStartYRef.current = null;
       if (Math.abs(diff) < 25) return;
 
-      if (activeSlideRef.current === 0 && diff > 0) {
+      if (activeSlideRef.current === 0 && diff > 0 && isAtSlide0Bottom()) {
         goToSlide(1);
       } else if (
         activeSlideRef.current === 1 &&
@@ -107,7 +108,11 @@ export default function HomePage({ heroImageSrc }) {
 
   return (
     <main className={`home-page presentation-deck slide-${activeSlide}`}>
-      <MobileHomeView />
+      <MobileHomeView
+        containerRef={mobileHeroScrollRef}
+        slideClassName={`presentation-slide${activeSlide === 0 ? ' is-current' : ' is-past'}`}
+        onExploreSlide={() => goToSlide(1)}
+      />
 
       <div className={`home-page-hero-shell presentation-slide${activeSlide === 0 ? ' is-current' : ' is-past'}`}>
         <BotanicalBackdrop />
