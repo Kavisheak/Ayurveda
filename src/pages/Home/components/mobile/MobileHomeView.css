@@ -4,14 +4,15 @@
 
 @media (max-width: 1023px) {
   .mobile-home-view {
-    position: absolute;
-    inset: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    height: 100svh;
+    min-height: 100svh;
+    height: auto;
     width: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     background: #FFFFFF;
     color: #24382D;
   }

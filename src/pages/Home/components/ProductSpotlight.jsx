@@ -87,6 +87,7 @@ export default function ProductSpotlight({ isActiveSlide = false }) {
 
   useEffect(() => {
     if (!isPlaying) return undefined;
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) return undefined;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % SPOTLIGHT_PRODUCTS.length);
     }, 5000);
@@ -231,7 +232,7 @@ export default function ProductSpotlight({ isActiveSlide = false }) {
 
           <button
             type="button"
-            className="spotlight-circle-btn"
+            className="spotlight-circle-btn spotlight-play-pause-btn"
             onClick={() => setIsPlaying((prev) => !prev)}
             aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
           >
